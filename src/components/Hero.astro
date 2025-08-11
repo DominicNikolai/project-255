@@ -29,7 +29,7 @@
   </div>
 </div>
 
-<script>
+<!-- <script>
   var doc = document;
   var canvas = doc.querySelector('#canvas');
   var ctx = canvas.getContext('2d');
@@ -201,3 +201,143 @@
   randomBtn.addEventListener('click', randomizeVals);
   downloadBtn.addEventListener('click', download);
 </script>
+ -->
+
+<script >
+  const doc = document;
+
+  const canvas = doc.querySelector<HTMLCanvasElement>("#canvas")!;
+  const ctx = canvas.getContext("2d")!;
+
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+  canvas.width = width;
+  canvas.height = height;
+
+  const maxSectionsInput = doc.querySelector<HTMLInputElement>(".js-maxSections")!;
+  const maxWidthInput = doc.querySelector<HTMLInputElement>(".js-maxWidth")!;
+  const randomBtn = doc.querySelector<HTMLButtonElement>(".js-random")!;
+  const downloadBtn = doc.querySelector<HTMLAnchorElement>(".js-download")!;
+
+  let maxSections = 150;
+  let maxLineWidth = 250;
+  let lineStep = 0;
+  let sectionLength = 0;
+  let rowLength = 0;
+  let xOffset = 0;
+
+  const colors: string[] = [
+    "crimson", "tomato", "salmon", "orangered", "palegoldenrod", "khaki", "gold",
+    "yellowgreen", "olive", "aquamarine", "mediumturquoise", "darkturquoise",
+    "darkcyan", "skyblue", "cornflowerblue", "rebeccapurple", "purple", "darkviolet"
+  ];
+
+  const calcVars = (): void => {
+    lineStep = maxLineWidth / maxSections;
+    sectionLength = height / maxSections;
+    rowLength = Math.round(width / maxLineWidth);
+    xOffset = (width - rowLength * maxLineWidth) / 2;
+  };
+
+  const getColorPos = (prev: number | null): number => {
+    let colorPos: number;
+    do {
+      colorPos = Math.floor(Math.random() * colors.length);
+    } while (colorPos === prev);
+    return colorPos;
+  };
+
+  const drawSection = ({
+    x,
+    y,
+    lineWidth,
+    color
+  }: { x: number; y: number; lineWidth: number; color: string }): void => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x, y + sectionLength);
+    ctx.stroke();
+  };
+
+  const drawBlock = (x: number): void => {
+    let colorPos1: number | null = null;
+    let colorPos2: number | null = null;
+
+    for (let i = 0; i < maxSections; i++) {
+      const lineWidth = maxLineWidth - lineStep * i;
+      colorPos1 = getColorPos(colorPos1);
+      colorPos2 = getColorPos(colorPos2);
+
+      drawSection({
+        x: x + maxLineWidth / 2,
+        y: i * sectionLength,
+        lineWidth,
+        color: colors[colorPos2]
+      });
+
+      drawSection({
+        x: x - maxLineWidth,
+        y: height - i * sectionLength,
+        lineWidth,
+        color: colors[colorPos1]
+      });
+    }
+  };
+
+  const drawCones = (): void => {
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i <= rowLength + 2; i++) {
+      drawBlock((i - 1) * maxLineWidth + xOffset);
+    }
+  };
+
+  const rand = (min: number, max: number): number =>
+    Math.round(Math.random() * (max - min) + min);
+
+  const randomizeVals = (): void => {
+    maxSections = rand(+maxSectionsInput.min, +maxSectionsInput.max);
+    maxSectionsInput.value = String(maxSections);
+    maxLineWidth = rand(+maxWidthInput.min, +maxWidthInput.max);
+    maxWidthInput.value = String(maxLineWidth);
+    calcVars();
+    drawCones();
+  };
+
+  const downloadImage = (): void => {
+    downloadBtn.href = canvas.toDataURL();
+  };
+
+  const onResize = (): void => {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+    calcVars();
+    drawCones();
+  };
+
+  // Inicialización
+  calcVars();
+  drawCones();
+
+  // Eventos
+  maxSectionsInput.addEventListener("input", () => {
+    maxSections = +maxSectionsInput.value;
+    calcVars();
+    drawCones();
+  });
+
+  maxWidthInput.addEventListener("input", () => {
+    maxLineWidth = +maxWidthInput.value;
+    calcVars();
+    drawCones();
+  });
+
+  randomBtn.addEventListener("click", randomizeVals);
+  downloadBtn.addEventListener("click", downloadImage);
+  window.addEventListener("resize", onResize);
+</script>
+
