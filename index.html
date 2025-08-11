@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><link rel="icon" type="image/svg+xml" href="https://dominicnikolai.github.io/project-255/assets/favicon.webp"><meta name="google" content="notranslate"><title>Striped Cones</title><style>html,body{height:100%;overflow:hidden}html{font-size:14px}body{margin:0;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;background-image:linear-gradient(to right,hsla(0,0%,100%,.045) 50%,transparent 50%);background-size:2rem 100%;font-family:Trebuchet MS}.wrapper{position:relative}canvas{margin:0;width:100%;max-width:100%;height:auto}.controls{position:absolute;bottom:0;width:100%;padding:.25rem;box-sizing:border-box;background:#000000bf;display:flex;justify-content:space-between;align-items:center}.controls__range{flex-grow:1;margin:1rem}.controls__button{flex-grow:1;min-height:2rem;margin:.5rem;padding:0;max-width:150px;background:transparent;border:1px solid #fff;border-radius:5px;text-align:center;text-decoration:none;font-size:1rem;line-height:2rem;color:#fff;transition:all .25s}.controls__button:active{background:#fff;color:#ff4500}
+</style></head> <body>  <div class="wrapper"> <canvas id="canvas" width="500" height="500"></canvas> <div class="controls"> <input type="range" class="controls__range js-maxSections" step="10" min="10" max="300" value="150"> <input type="range" class="controls__range js-maxWidth" step="10" min="50" max="800" value="300"> <button type="button" name="button" class="controls__button js-random">
+Random</button> <a href="" class="controls__button js-download" download="Striped Cones">Download</a> </div> </div> <!-- <script>
+  var doc = document;
+  var canvas = doc.querySelector('#canvas');
+  var ctx = canvas.getContext('2d');
+
+  var width = window.innerWidth;
+  var height = window.innerHeight;
+  canvas.width = width;
+  canvas.height = height;
+
+  var maxSectionsInput = doc.querySelector('.js-maxSections');
+  var maxWidthInput = doc.querySelector('.js-maxWidth');
+  var controls = doc.querySelector('.controls');
+  var randomBtn = doc.querySelector('.js-random');
+  var downloadBtn = doc.querySelector('.js-download');
+
+  var maxSections = 150;
+  var maxLineWidth = 250;
+
+  var lineStep = 0;
+  var sectionLength = 0;
+  var rowLength = 0;
+  var xOffset = 0;
+
+  calsVars();
+
+  //---------------------------------------------
+
+  var colors = [
+    'crimson',
+    'tomato',
+    'salmon',
+    'orangered',
+    'palegoldenrod',
+    'khaki',
+    'gold',
+    'yellowgreen',
+    'olive',
+    'aquamarine',
+    'mediumturquoise',
+    'darkturquoise',
+    'darkcyan',
+    'skyblue',
+    'cornflowerblue',
+    'rebeccapurple',
+    'purple',
+    'darkviole'
+  ];
+
+  function getColorPos(prevColorPos) {
+    var colorPos = Math.floor(Math.random() * colors.length);
+
+    while (colorPos === prevColorPos) {
+      colorPos = Math.floor(Math.random() * colors.length);
+    }
+
+    prevColorPos = colorPos;
+    return colorPos;
+  }
+
+  //---------------------------------------------
+
+  function drawSection(params) {
+    var x = params.x;
+    var y = params.y;
+    var lineWidth = params.lineWidth;
+    var color = params.color;
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.lineCap = 'round';
+
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x, y + sectionLength);
+    ctx.stroke();
+  }
+
+  //---------------------------------------------
+
+  function drawBlock(x) {
+    var lastColorPos = 0;
+    var colorPos1 = null;
+    var colorPos2 = null;
+
+    for (var i = 0; i < maxSections; i++) {
+      var lineWidth = maxLineWidth - lineStep * i;
+
+      var currentColorPos1 = getColorPos(colorPos1);
+      colorPos1 = currentColorPos1;
+      var currentColorPos2 = getColorPos(colorPos2);
+      colorPos2 = currentColorPos2;
+
+      drawSection({
+        x: x + maxLineWidth / 2,
+        y: i * sectionLength,
+        lineWidth: lineWidth,
+        color: colors[currentColorPos2]
+      });
+
+      drawSection({
+        x: x - maxLineWidth,
+        y: height - i * sectionLength,
+        lineWidth: lineWidth,
+        color: colors[currentColorPos1]
+      });
+    }
+  }
+
+  //---------------------------------------------
+
+  function drawCones() {
+    for (var i = 0; i <= rowLength + 2; i++) {
+      drawBlock((i - 1) * maxLineWidth + xOffset);
+    }
+  }
+
+  //---------------------------------------------
+
+  function calsVars() {
+    lineStep = maxLineWidth / maxSections;
+    sectionLength = height / maxSections;
+    rowLength = Math.round(width / maxLineWidth);
+    xOffset = (width - rowLength * maxLineWidth) / 2;
+  }
+
+  function maxSectionsChange() {
+    maxSections = +this.value;
+    calsVars();
+    drawCones();
+  }
+
+  function maxWidthChange() {
+    maxLineWidth = +this.value;
+    calsVars();
+    drawCones();
+  }
+
+  //---------------------------------------------
+
+  function rand(min, max) {
+    return Math.round(Math.random() * (max - min) + min);
+  }
+
+  function randomizeVals() {
+    maxSections = rand(maxSectionsInput.min, maxSectionsInput.max);
+    maxSectionsInput.value = maxSections;
+
+    maxLineWidth = rand(maxWidthInput.min, maxWidthInput.max);
+    maxWidthInput.value = maxLineWidth;
+
+    calsVars();
+    drawCones();
+  }
+
+  //---------------------------------------------
+
+  function download() {
+    var dataUrl = canvas.toDataURL();
+    downloadBtn.href = dataUrl;
+  }
+
+  //---------------------------------------------
+
+  drawCones();
+
+  maxSectionsInput.addEventListener('input', maxSectionsChange);
+  maxWidthInput.addEventListener('input', maxWidthChange);
+
+  randomBtn.addEventListener('click', randomizeVals);
+  downloadBtn.addEventListener('click', download);
+</script>
+ --> <script type="module">const u=document,l=u.querySelector("#canvas"),n=l.getContext("2d");let i=window.innerWidth,a=window.innerHeight;l.width=i;l.height=a;const s=u.querySelector(".js-maxSections"),h=u.querySelector(".js-maxWidth"),W=u.querySelector(".js-random"),L=u.querySelector(".js-download");let d=150,o=250,q=0,g=0,v=0,f=0;const S=["crimson","tomato","salmon","orangered","palegoldenrod","khaki","gold","yellowgreen","olive","aquamarine","mediumturquoise","darkturquoise","darkcyan","skyblue","cornflowerblue","rebeccapurple","purple","darkviolet"],m=()=>{q=o/d,g=a/d,v=Math.round(i/o),f=(i-v*o)/2},p=e=>{let t;do t=Math.floor(Math.random()*S.length);while(t===e);return t},x=({x:e,y:t,lineWidth:c,color:r})=>{n.strokeStyle=r,n.lineWidth=c,n.lineCap="round",n.beginPath(),n.moveTo(e,t),n.lineTo(e,t+g),n.stroke()},E=e=>{let t=null,c=null;for(let r=0;r<d;r++){const k=o-q*r;t=p(t),c=p(c),x({x:e+o/2,y:r*g,lineWidth:k,color:S[c]}),x({x:e-o,y:a-r*g,lineWidth:k,color:S[t]})}},w=()=>{n.clearRect(0,0,i,a);for(let e=0;e<=v+2;e++)E((e-1)*o+f)},y=(e,t)=>Math.round(Math.random()*(t-e)+e),M=()=>{d=y(+s.min,+s.max),s.value=String(d),o=y(+h.min,+h.max),h.value=String(o),m(),w()},P=()=>{L.href=l.toDataURL()},b=()=>{i=window.innerWidth,a=window.innerHeight,l.width=i,l.height=a,m(),w()};m();w();s.addEventListener("input",()=>{d=+s.value,m(),w()});h.addEventListener("input",()=>{o=+h.value,m(),w()});W.addEventListener("click",M);L.addEventListener("click",P);window.addEventListener("resize",b);</script>   <!-- <script>
+  window.addEventListener('resize', e => {
+    document.title = `${window.innerWidth}`;
+  });
+</script> --></body></html>
